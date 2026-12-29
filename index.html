@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Cuaa · Seseorang yang Pernah Menjadi Rumah bagi Pais</title>
+  <meta name="description" content="Sebuah surat kecil dari Pais untuk Cuaa tentang lima tahun perjalanan, kenangan sederhana, foto, dan video yang pernah kita lalui bersama." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+  <!-- Open Graph / WhatsApp / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Untuk Cuaa" />
+  <meta property="og:title" content="Untuk Cuaa, Seseorang yang Pernah Menjadi Rumah bagi Pais" />
+  <meta property="og:description" content="Sebuah surat kecil dari Pais untuk Cuaa tentang lima tahun perjalanan, kenangan sederhana, foto, dan video yang pernah kita lalui bersama." />
+  <meta property="og:image" content="assets/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Foto kenangan Pais dan Cuaa" />
+
+  <!-- Twitter / X Share Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Untuk Cuaa, Seseorang yang Pernah Menjadi Rumah bagi Pais" />
+  <meta name="twitter:description" content="Sebuah surat kecil dari Pais untuk Cuaa tentang lima tahun perjalanan, kenangan sederhana, foto, dan video yang pernah kita lalui bersama." />
+  <meta name="twitter:image" content="assets/og-preview.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#letter-main" class="skip-link">Langsung ke isi surat</a>
+
+  <!-- TAHAP 0: VIDEO PEMBUKA FULL LAYAR SAAT PERTAMA MASUK -->
+  <section id="intro-stage" class="intro-stage" aria-label="Video pembuka">
+    <div class="intro-video-wrap">
+      <video
+        id="intro-video-bg"
+        class="intro-video-bg"
+        src="assets/video/intro.mp4"
+        autoplay
+        muted
+        playsinline
+        aria-hidden="true"
+      ></video>
+      <video
+        id="intro-video"
+        class="intro-video"
+        src="assets/video/intro.mp4"
+        autoplay
+        playsinline
+        preload="auto"
+      ></video>
+
+      <button type="button" id="intro-sound-btn" class="intro-pill-btn intro-sound-float" hidden>
+        Nyalakan Suara
+      </button>
+    </div>
+  </section>
+
+  <!-- TAHAP 1: TAMPILAN BUKA SURAT (Sesuai Gambar 1) -->
+  <section id="envelope-stage" class="envelope-stage" aria-label="Pembuka surat" hidden>
+    <div class="paper-texture" aria-hidden="true"></div>
+
+    <div class="envelope-wrapper">
+      <button
+        type="button"
+        id="envelope-trigger"
+        class="envelope-button"
+        aria-label="Klik untuk membuka amplop surat"
+      >
+        <div class="envelope-body" id="envelope-body">
+          <div class="letter-peek" aria-hidden="true">
+            <span class="letter-peek-greeting">Untuk Cuaa,</span>
+            <div class="letter-peek-line"></div>
+            <div class="letter-peek-line"></div>
+            <div class="letter-peek-line short"></div>
+          </div>
+
+          <div class="envelope-back" aria-hidden="true"></div>
+          <div class="envelope-fold-left" aria-hidden="true"></div>
+          <div class="envelope-fold-right" aria-hidden="true"></div>
+          <div class="envelope-fold-bottom" aria-hidden="true"></div>
+
+          <div class="envelope-flap" aria-hidden="true">
+            <div class="envelope-flap-face">
+              <span class="envelope-script" id="envelope-script-text">For Cuaa</span>
+            </div>
+            <div class="envelope-flap-back"></div>
+          </div>
+
+          <div class="wax-seal" id="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 100 100" class="wax-seal-svg" role="presentation">
+              <defs>
+                <radialGradient id="goldWaxGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#EBD391" />
+                  <stop offset="45%" stop-color="#C8A555" />
+                  <stop offset="85%" stop-color="#9A782D" />
+                  <stop offset="100%" stop-color="#74581B" />
+                </radialGradient>
+                <radialGradient id="goldWaxInner" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#DFC47B" />
+                  <stop offset="65%" stop-color="#B08C3E" />
+                  <stop offset="100%" stop-color="#876622" />
+                </radialGradient>
+              </defs>
+              <path
+                d="M50,6 C62,5 73,9 81,16 C89,23 94,34 94,47 C95,60 90,73 82,82 C73,91 61,95 49,94 C36,94 24,89 16,80 C8,71 5,58 7,45 C8,33 14,22 23,15 C31,8 40,6 50,6 Z"
+                fill="url(#goldWaxGrad)"
+              />
+              <circle cx="50" cy="50" r="30" fill="url(#goldWaxInner)" stroke="#E9D18D" stroke-width="1.2" stroke-opacity="0.55" />
+              <circle cx="50" cy="50" r="26" fill="none" stroke="#6E5218" stroke-width="1" stroke-opacity="0.45" />
+              <path
+                d="M50 38 C46 34 39 36 39 43 C39 50 50 57 50 61 C50 57 61 50 61 43 C61 36 54 34 50 38 Z"
+                fill="none"
+                stroke="#F2DFAA"
+                stroke-width="1.6"
+                stroke-opacity="0.72"
+              />
+            </svg>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" id="open-text-trigger" class="open-prompt-btn">
+        <span id="envelope-prompt-text">CLICK TO OPEN...</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- TAHAP 2: HALAMAN MEMBACA SURAT -->
+  <div id="letter-experience" class="letter-experience" hidden>
+    <div class="read-progress-track" aria-hidden="true">
+      <div class="read-progress-bar" id="read-progress-bar"></div>
+    </div>
+
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-brand-group">
+          <span class="top-bar-brand" id="header-brand">Untuk Cuaa</span>
+          <span class="top-bar-music" id="header-music">♪ About You · The 1975</span>
+        </div>
+
+        <div class="bar-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="bar-btn bar-btn-icon"
+            aria-pressed="false"
+            aria-label="Aktifkan mode gelap"
+            title="Ubah mode baca Terang / Gelap"
+          >
+            <svg id="theme-icon-moon" class="theme-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.2 14.5A8.5 8.5 0 0 1 9.5 3.8a8.5 8.5 0 1 0 10.7 10.7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <svg id="theme-icon-sun" class="theme-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="letter-main" class="letter-main">
+      <article class="letter-article container container-reading">
+        <header class="letter-title-header">
+          <p class="title-eyebrow" id="title-eyebrow">Untuk Cuaa,</p>
+          <h1 class="editorial-h1" id="main-title">
+            <span class="title-line">Seseorang yang Pernah</span>
+            <span class="title-line">Menjadi Rumah bagi Pais</span>
+          </h1>
+          <div class="title-rule" aria-hidden="true"></div>
+        </header>
+
+        <p class="salutation-strong" id="salutation"></p>
+
+        <div class="prose" id="intro-paragraphs"></div>
+
+        <!-- Bab-bab surat beserta foto kecil statis dan slot video -->
+        <div id="chapters-container"></div>
+
+        <footer class="closing-signature-block">
+          <p class="signature-strong" id="closing-signature"></p>
+          <p class="closing-footnote" id="closing-footnote"></p>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <!-- MODAL PERBESAR FOTO & VIDEO (Tanpa Geser, Foto Bisa Di-Zoom) -->
+  <div id="photo-zoom-modal" class="photo-zoom-modal" role="dialog" aria-modal="true" aria-label="Perbesar media" hidden>
+    <div class="photo-zoom-backdrop" id="photo-zoom-backdrop"></div>
+    <div class="photo-zoom-content">
+      <div class="photo-zoom-bar">
+        <button type="button" id="photo-zoom-scale-btn" class="photo-zoom-action" aria-label="Perbesar atau kecilkan foto" hidden>
+          <svg id="zoom-icon-in" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+            <path d="M11 8v6M8 11h6M20 20l-3.8-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <svg id="zoom-icon-out" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+            <path d="M8 11h6M20 20l-3.8-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button type="button" id="photo-zoom-close" class="photo-zoom-close" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="photo-zoom-stage" id="photo-zoom-stage">
+        <img id="photo-zoom-img" src="" alt="" hidden />
+        <video id="photo-zoom-video" autoplay muted loop playsinline controls hidden></video>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgm-audio" src="assets/audio/about-you.mp3" preload="auto"></audio>
+
+  <script src="letter-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
