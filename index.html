@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/vendor/lenis.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -56,10 +57,6 @@
         playsinline
         preload="auto"
       ></video>
-
-      <button type="button" id="intro-sound-btn" class="intro-pill-btn intro-sound-float" hidden>
-        Nyalakan Suara
-      </button>
     </div>
   </section>
 
@@ -214,7 +211,7 @@
           </svg>
         </button>
       </div>
-      <div class="photo-zoom-stage" id="photo-zoom-stage">
+      <div class="photo-zoom-stage" id="photo-zoom-stage" data-lenis-prevent>
         <img id="photo-zoom-img" src="" alt="" hidden />
         <video id="photo-zoom-video" autoplay muted loop playsinline controls hidden></video>
       </div>
@@ -223,6 +220,7 @@
 
   <audio id="bgm-audio" src="assets/audio/about-you.mp3" preload="auto"></audio>
 
+  <script src="assets/vendor/lenis.min.js"></script>
   <script src="letter-data.js"></script>
   <script src="app.js"></script>
 </body>

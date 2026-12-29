@@ -8,7 +8,6 @@
   const introStage = document.getElementById("intro-stage");
   const introVideoBg = document.getElementById("intro-video-bg");
   const introVideo = document.getElementById("intro-video");
-  const introSoundBtn = document.getElementById("intro-sound-btn");
   const envelopeStage = document.getElementById("envelope-stage");
   const envelopeTrigger = document.getElementById("envelope-trigger");
   const openTextTrigger = document.getElementById("open-text-trigger");
@@ -28,6 +27,9 @@
   const zoomVideo = document.getElementById("photo-zoom-video");
 
   const videoEls = [];
+  const visibleVideos = new Set();
+  let lenis = null;
+  let videoObserver = null;
   let isTransitioning = false;
   let introFinished = false;
   let mediaCounter = 0;
@@ -75,6 +77,8 @@
     zoomScaleBtn.hidden = false;
     setPhotoZoomScale(false);
 
+    if (lenis) lenis.stop();
+    visibleVideos.forEach((v) => v.pause());
     zoomModal.hidden = false;
     document.body.style.overflow = "hidden";
     zoomCloseBtn.focus();
@@ -87,6 +91,8 @@
     zoomScaleBtn.hidden = true;
     setPhotoZoomScale(false);
 
+    if (lenis) lenis.stop();
+    visibleVideos.forEach((v) => v.pause());
     zoomVideo.src = src;
     zoomVideo.muted = true;
     zoomVideo.loop = true;
@@ -107,6 +113,8 @@
     zoomVideo.removeAttribute("src");
     zoomVideo.hidden = true;
     document.body.style.overflow = "";
+    if (lenis) lenis.start();
+    visibleVideos.forEach((v) => v.play().catch(() => {}));
     if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
       lastFocusedEl.focus();
     }
@@ -138,11 +146,10 @@
 
       const video = document.createElement("video");
       video.src = item.src;
-      video.autoplay = true;
       video.muted = true;
       video.loop = true;
       video.playsInline = true;
-      video.preload = "auto";
+      video.preload = "metadata";
       video.addEventListener("loadedmetadata", () => {
         applyAspectClass(fig, video.videoWidth, video.videoHeight);
       });
@@ -163,6 +170,7 @@
       img.src = item.src;
       img.alt = item.alt || "Foto kenangan";
       img.loading = "lazy";
+      img.decoding = "async";
       if (img.complete) {
         applyAspectClass(fig, img.naturalWidth, img.naturalHeight);
       } else {
@@ -269,7 +277,7 @@
     updateTrackDisplay();
     document.getElementById("salutation").textContent = content.salutation;
     document.getElementById("closing-signature").textContent = content.closingSignature;
-    document.getElementById("closing-footnote").textContent = `${content.closingFootnote} \u{1F90D}`;
+    document.getElementById("closing-footnote").textContent = `${content.closingFootnote} \u{1F90D}\u{1F90D}\u{1F90D}`;
 
     const playlist = content.audioPlaylist || [];
     if (bgmAudio && playlist.length > 0) {
@@ -347,14 +355,46 @@
   }
 
   function startAllVideos() {
-    videoEls.forEach((video) => {
-      video.muted = true;
-      video.loop = true;
-      const p = video.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {});
-      }
-    });
+    if (videoObserver) {
+      videoObserver.disconnect();
+      videoObserver = null;
+    }
+    visibleVideos.clear();
+
+    if ("IntersectionObserver" in window) {
+      videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target;
+            video.muted = true;
+            video.loop = true;
+            if (entry.isIntersecting) {
+              visibleVideos.add(video);
+              if (zoomModal.hidden) {
+                const p = video.play();
+                if (p && typeof p.catch === "function") p.catch(() => {});
+              }
+            } else {
+              visibleVideos.delete(video);
+              if (!video.paused) video.pause();
+            }
+          });
+        },
+        { rootMargin: "300px 0px" }
+      );
+
+      videoEls.forEach((video) => {
+        videoObserver.observe(video);
+      });
+    } else {
+      videoEls.forEach((video) => {
+        video.muted = true;
+        video.loop = true;
+        visibleVideos.add(video);
+        const p = video.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      });
+    }
   }
 
   function transitionIntroToEnvelope() {
@@ -376,6 +416,14 @@
       introStage.hidden = true;
       introStage.classList.remove("is-morphing-out");
       envelopeStage.classList.remove("is-morphing-in");
+      if (introVideo) {
+        introVideo.removeAttribute("src");
+        introVideo.load();
+      }
+      if (introVideoBg) {
+        introVideoBg.removeAttribute("src");
+        introVideoBg.load();
+      }
       envelopeTrigger.focus();
     }, 950);
   }
@@ -383,14 +431,31 @@
   function initIntroVideo() {
     if (!introStage || !introVideo) return;
 
+    const unlockIntroAudio = () => {
+      if (introFinished) return;
+      introVideo.muted = false;
+      introVideo.volume = 1;
+      if (introVideo.paused) {
+        introVideo.play().catch(() => {});
+      }
+    };
+
     introVideo.muted = false;
+    introVideo.volume = 1;
     const p = introVideo.play();
     if (p && typeof p.catch === "function") {
       p.catch(() => {
-        // Browser memblokir autoplay bersuara; jalankan mute agar video tetap langsung bergerak
+        // Jika browser memblokir autoplay bersuara sebelum interaksi pertama,
+        // jalankan video tanpa tombol dan buka suara otomatis saat disentuh/diklik.
         introVideo.muted = true;
-        introSoundBtn.hidden = false;
         introVideo.play().catch(() => {});
+        ["pointerdown", "touchstart", "click", "keydown", "wheel"].forEach((evt) => {
+          window.addEventListener(evt, unlockIntroAudio, {
+            capture: true,
+            once: true,
+            passive: true
+          });
+        });
       });
     }
 
@@ -401,11 +466,24 @@
 
     introVideo.addEventListener("ended", transitionIntroToEnvelope);
     introVideo.addEventListener("error", transitionIntroToEnvelope);
+  }
 
-    introSoundBtn.addEventListener("click", () => {
-      introVideo.muted = false;
-      introVideo.play().catch(() => {});
-      introSoundBtn.hidden = true;
+  function initLenis() {
+    if (lenis || typeof window.Lenis !== "function") return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    lenis = new window.Lenis({
+      autoRaf: true,
+      lerp: 0.09,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      anchors: true
+    });
+
+    lenis.on("scroll", ({ progress }) => {
+      updateScrollProgress(progress);
     });
   }
 
@@ -424,8 +502,14 @@
       envelopeStage.hidden = true;
       envelopeStage.classList.remove("is-opening", "is-fading-out");
       letterExperience.hidden = false;
-      window.scrollTo({ top: 0, behavior: "instant" });
-      updateScrollProgress();
+      initLenis();
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      updateScrollProgress(0);
       startBackgroundMusic();
       startAllVideos();
       isTransitioning = false;
@@ -472,15 +556,33 @@
     // Ignore storage errors
   }
 
-  function updateScrollProgress() {
+  function updateScrollProgress(progressOverride) {
     if (letterExperience.hidden) return;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-    progressBar.style.width = `${pct.toFixed(1)}%`;
+    let ratio = 0;
+    if (typeof progressOverride === "number" && Number.isFinite(progressOverride)) {
+      ratio = Math.min(1, Math.max(0, progressOverride));
+    } else {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+    }
+    progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
 
-  window.addEventListener("scroll", updateScrollProgress, { passive: true });
-  window.addEventListener("resize", updateScrollProgress, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!lenis) updateScrollProgress();
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    "resize",
+    () => {
+      if (lenis) lenis.resize();
+      updateScrollProgress();
+    },
+    { passive: true }
+  );
 
   renderLetter();
   initIntroVideo();

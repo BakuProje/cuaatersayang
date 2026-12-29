@@ -40,8 +40,15 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.photo-zoom-stage::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -151,37 +158,6 @@ button {
   .intro-video {
     object-fit: cover;
   }
-}
-
-.intro-sound-float {
-  position: absolute;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-}
-
-.intro-pill-btn {
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(24, 24, 26, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  color: #f4f3ef;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 180ms ease;
-}
-
-.intro-pill-btn[hidden] {
-  display: none;
-}
-
-.intro-pill-btn:hover {
-  background: rgba(48, 48, 52, 0.8);
 }
 
 /* ==========================================================================
@@ -483,17 +459,40 @@ button {
 .letter-experience {
   position: relative;
   min-height: 100dvh;
+  isolation: isolate;
   animation: fadeSlideIn 550ms var(--ease-out) both;
 }
 
 [data-theme="light"] .letter-experience {
-  background-image:
-    linear-gradient(rgba(247, 246, 242, 0.45), rgba(247, 246, 242, 0.45)),
-    url("assets/paper-bg.jpg");
+  background-color: #f7f6f2;
+}
+
+[data-theme="light"] .letter-experience::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("assets/paper-bg.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  opacity: 0.55;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  contain: strict;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .paper-texture {
+    background-image:
+      radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.25), rgba(236, 232, 223, 0.35)),
+      url("assets/paper-bg-portrait.jpg");
+  }
+
+  [data-theme="light"] .letter-experience::before {
+    background-image: url("assets/paper-bg-portrait.jpg");
+  }
 }
 
 [data-theme="dark"] .letter-experience {
@@ -524,9 +523,11 @@ button {
 
 .read-progress-bar {
   height: 100%;
-  width: 0%;
+  width: 100%;
   background: var(--ink);
-  transition: width 80ms linear;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 /* Header mengambang berbentuk kapsul kaca ala iPhone */
@@ -538,6 +539,7 @@ button {
   background: transparent;
   border: 0;
   pointer-events: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .top-bar-inner {
@@ -550,12 +552,12 @@ button {
   gap: 12px;
   border-radius: 9999px;
   pointer-events: auto;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.22));
-  backdrop-filter: blur(20px) saturate(190%);
-  -webkit-backdrop-filter: blur(20px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.58);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.34));
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
   box-shadow:
-    0 8px 26px rgba(0, 0, 0, 0.08),
+    0 6px 20px rgba(0, 0, 0, 0.07),
     inset 0 1px 1px rgba(255, 255, 255, 0.78),
     inset 0 -1px 1px rgba(0, 0, 0, 0.04);
   transition: background 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
@@ -785,6 +787,7 @@ button {
 /* Tata letak teks + foto/video berdampingan kiri & kanan dengan jeda baca nyaman */
 .flow-group {
   margin: 28px 0;
+  contain: layout style;
 }
 
 .flow-group::after {
@@ -817,7 +820,8 @@ button {
   overflow: hidden;
   padding: 0;
   background: transparent;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transform: translate3d(0, 0, 0);
 }
 
 .photo-zoom-trigger {
@@ -913,6 +917,8 @@ button {
   overflow: auto;
   display: block;
   touch-action: pan-x pan-y pinch-zoom;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .photo-zoom-stage img {
