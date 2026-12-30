@@ -278,7 +278,7 @@
     updateTrackDisplay();
     document.getElementById("salutation").textContent = content.salutation;
     document.getElementById("closing-signature").textContent = content.closingSignature;
-    document.getElementById("closing-footnote").textContent = content.closingFootnote;
+    document.getElementById("closing-footnote").textContent = `${content.closingFootnote} \u{1F90D}\u{1F90D}\u{1F90D}`;
 
     const playlist = content.audioPlaylist || [];
     if (bgmAudio && playlist.length > 0) {

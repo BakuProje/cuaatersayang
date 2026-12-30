@@ -11,9 +11,9 @@ window.LETTER_CONTENT = {
   mainTitle: "Untuk Cuaa, Seseorang yang Pernah Menjadi Rumah bagi Pais",
   salutation: "Halo, Cuaa.",
   audioPlaylist: [
-    { src: "assets/audio/about-you.mp3", label: "♪ About You · The 1975" },
-    { src: "assets/audio/scott-street.mp3", label: "♪ Scott Street · Phoebe Bridgers" },
-    { src: "assets/audio/end-of-beginning.mp3", label: "♪ End of Beginning · Djo" }
+    { src: "assets/audio/about-you.mp3", label: "About You · The 1975" },
+    { src: "assets/audio/scott-street.mp3", label: "Scott Street · Phoebe Bridgers" },
+    { src: "assets/audio/end-of-beginning.mp3", label: "End of Beginning · Djo" }
   ],
   introBlocks: [
     { type: "p", text: "Makasih banyak sudah mau meluangkan waktu untuk membaca tulisan ini. Entah bagaimana harus Pais memulai semuanya, karena terlalu banyak kenangan yang ingin Pais ceritakan, terlalu banyak hal yang masih Pais ingat, dan terlalu banyak perasaan yang sampai sekarang belum benar-benar bisa Pais ungkapkan." },
