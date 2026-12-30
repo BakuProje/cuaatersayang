@@ -160,6 +160,69 @@ button {
   }
 }
 
+.intro-volume-btn {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(24, 24, 26, 0.52);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: #f6f5f0;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.intro-volume-btn:not(.is-unmuted)::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  animation: volumePulse 2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes volumePulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+.intro-volume-btn:hover {
+  background: rgba(38, 38, 42, 0.72);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.intro-volume-btn:active {
+  transform: scale(0.94);
+}
+
+.volume-svg {
+  display: block;
+}
+
+.intro-volume-btn:not(.is-unmuted) #volume-icon-on,
+.intro-volume-btn.is-unmuted #volume-icon-off {
+  display: none;
+}
+
 /* ==========================================================================
    TAHAP 1: ENVELOPE STAGE (Kertas keluar di depan amplop saat diklik)
    ========================================================================== */

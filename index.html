@@ -54,9 +54,28 @@
         class="intro-video"
         src="assets/video/intro.mp4"
         autoplay
+        muted
         playsinline
         preload="auto"
       ></video>
+
+      <button
+        type="button"
+        id="intro-volume-btn"
+        class="intro-volume-btn"
+        aria-pressed="false"
+        aria-label="Aktifkan suara"
+        title="Aktifkan suara"
+      >
+        <svg id="volume-icon-off" class="volume-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="m21 9-5 6M16 9l5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <svg id="volume-icon-on" class="volume-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
     </div>
   </section>
 

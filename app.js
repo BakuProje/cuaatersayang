@@ -8,6 +8,7 @@
   const introStage = document.getElementById("intro-stage");
   const introVideoBg = document.getElementById("intro-video-bg");
   const introVideo = document.getElementById("intro-video");
+  const introVolumeBtn = document.getElementById("intro-volume-btn");
   const envelopeStage = document.getElementById("envelope-stage");
   const envelopeTrigger = document.getElementById("envelope-trigger");
   const openTextTrigger = document.getElementById("open-text-trigger");
@@ -277,7 +278,7 @@
     updateTrackDisplay();
     document.getElementById("salutation").textContent = content.salutation;
     document.getElementById("closing-signature").textContent = content.closingSignature;
-    document.getElementById("closing-footnote").textContent = `${content.closingFootnote} \u{1F90D}\u{1F90D}\u{1F90D}`;
+    document.getElementById("closing-footnote").textContent = content.closingFootnote;
 
     const playlist = content.audioPlaylist || [];
     if (bgmAudio && playlist.length > 0) {
@@ -428,40 +429,44 @@
     }, 950);
   }
 
+  function updateIntroVolumeUI() {
+    if (!introVolumeBtn || !introVideo) return;
+    const isUnmuted = !introVideo.muted;
+    introVolumeBtn.classList.toggle("is-unmuted", isUnmuted);
+    introVolumeBtn.setAttribute("aria-pressed", String(isUnmuted));
+    introVolumeBtn.setAttribute("aria-label", isUnmuted ? "Matikan suara" : "Aktifkan suara");
+    introVolumeBtn.setAttribute("title", isUnmuted ? "Matikan suara" : "Aktifkan suara");
+  }
+
   function initIntroVideo() {
     if (!introStage || !introVideo) return;
 
-    const unlockIntroAudio = () => {
-      if (introFinished) return;
-      introVideo.muted = false;
-      introVideo.volume = 1;
-      if (introVideo.paused) {
-        introVideo.play().catch(() => {});
-      }
-    };
-
-    introVideo.muted = false;
+    // Mulai dalam keadaan mute agar video langsung berjalan dan pengunjung bisa klik ikon volume untuk menyalakan suara
+    introVideo.muted = true;
     introVideo.volume = 1;
-    const p = introVideo.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(() => {
-        // Jika browser memblokir autoplay bersuara sebelum interaksi pertama,
-        // jalankan video tanpa tombol dan buka suara otomatis saat disentuh/diklik.
-        introVideo.muted = true;
-        introVideo.play().catch(() => {});
-        ["pointerdown", "touchstart", "click", "keydown", "wheel"].forEach((evt) => {
-          window.addEventListener(evt, unlockIntroAudio, {
-            capture: true,
-            once: true,
-            passive: true
-          });
-        });
-      });
-    }
+    updateIntroVolumeUI();
+    introVideo.play().catch(() => {});
 
     if (introVideoBg) {
       introVideoBg.muted = true;
       introVideoBg.play().catch(() => {});
+    }
+
+    if (introVolumeBtn) {
+      introVolumeBtn.addEventListener("click", () => {
+        const nextMuted = !introVideo.muted;
+        introVideo.muted = nextMuted;
+        introVideo.volume = 1;
+        updateIntroVolumeUI();
+        const playPromise = introVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            introVideo.muted = true;
+            updateIntroVolumeUI();
+            introVideo.play().catch(() => {});
+          });
+        }
+      });
     }
 
     introVideo.addEventListener("ended", transitionIntroToEnvelope);
