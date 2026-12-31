@@ -142,7 +142,10 @@ window.LETTER_CONTENT = {
         { type: "photo", src: "assets/photos/memory-05.jpg", alt: "Potret malam di bawah cahaya hijau" },
         { type: "p", text: "Pais tidak ingin kita kembali hanya untuk mengulang cerita yang sama. Pais ingin jika kesempatan itu datang, kita bisa membangun cerita yang lebih baik daripada sebelumnya." },
         { type: "p", text: "Dan kalau ternyata waktu yang dibutuhkan sangat panjang, Pais akan mencoba memahami bahwa setiap orang punya perjalanan dan prosesnya masing-masing. Pais tidak ingin berhenti berkembang hanya karena sedang kehilangan seseorang. Justru Pais ingin tetap memperbaiki diri, menyelesaikan apa yang sudah Pais mulai, mengejar semua impian, dan menjadi seseorang yang lebih baik. Karena Pais juga ingin, jika suatu hari nanti kita bertemu kembali, Cuaa bisa melihat bahwa Pais sudah bertumbuh menjadi pribadi yang lebih dewasa." },
-        { type: "video", src: "assets/video/video-11.mp4" }
+        { type: "video", src: "assets/video/video-11.mp4" },
+        { type: "quote", text: "Pais masih berjuang untuk Cuaa, dan hubungan ta ini masih terus ingin Pais perjuangkan untuk kita perbaiki bersama." },
+        { type: "p", text: "Sejauh apa pun keadaan sekarang menguji kita, hati Pais belum pernah menyerah. Pais masih di sini, masih berjuang untuk Cuaa, dan masih menjaga keyakinan bahwa hubungan ta ini masih pantas untuk kita perbaiki pelan-pelan." },
+        { type: "p", text: "Pais ingin terus sama-sama Cuaa, bukan hanya untuk hari ini, tetapi untuk seterusnya. Pais ingin selalu ada untuk menemani Cuaa di setiap hari yang Cuaa lalui, menemani saat lelah datang, menjaga senyum Cuaa, dan belajar menjadi lebih baik lagi demi kita berdua." }
       ]
     },
     {
